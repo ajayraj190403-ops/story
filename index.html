@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Weaver of Worlds | Story Archive</title>
+    <style>
+        :root {
+            --primary: #1a252c;
+            --secondary: #d35400;
+            --secondary-light: #e67e22;
+            --text-color: #333;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            line-height: 1.8;
+            /* Animated Background */
+            background: linear-gradient(-45deg, #f4f7f6, #e0eaf5, #f4f7f6, #eae4f2);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            letter-spacing: 3px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        header p {
+            color: #bdc3c7;
+            font-style: italic;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        nav {
+            background-color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            padding: 1rem;
+            flex-wrap: wrap; /* Allows wrapping on mobile */
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #ecf0f1;
+            font-size: 1.1rem;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: bold;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        /* Animated Underline for Navigation */
+        nav button::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--secondary-light);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        nav button:hover, nav button.active {
+            color: var(--secondary-light);
+        }
+
+        nav button:hover::after, nav button.active::after {
+            width: 80%;
+        }
+
+        main {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px 60px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            /* Smooth slide up when page changes */
+            animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h2 {
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary);
+            transition: width 0.4s ease;
+        }
+
+        .story-container:hover h2::after {
+            width: 100%;
+        }
+
+        .story-container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-top: 20px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .story-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        .dropcap {
+            float: left;
+            font-size: 4.5rem;
+            line-height: 0.8;
+            padding-right: 12px;
+            padding-top: 4px;
+            color: var(--secondary);
+            font-family: 'Times New Roman', Times, serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Staggered Paragraph Animation for storytelling feel */
+        .story-content p {
+            opacity: 0;
+            transform: translateY(15px);
+        }
+
+        .page.active .story-content p:nth-child(1) { animation: slideUpFade 0.6s 0.2s forwards; }
+        .page.active .story-content p:nth-child(2) { animation: slideUpFade 0.6s 0.4s forwards; }
+        .page.active .story-content p:nth-child(3) { animation: slideUpFade 0.6s 0.6s forwards; }
+        .page.active .story-content p:nth-child(4) { animation: slideUpFade 0.6s 0.8s forwards; }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .story-container { padding: 20px; }
+            .dropcap { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>The Weaver of Worlds</h1>
+        <p>Interactive Tales for the Wandering Mind</p>
+    </header>
+
+    <nav>
+        <!-- Passed 'this' to the function to perfectly target the clicked button -->
+        <button class="nav-btn active" onclick="showPage('home', this)">Home</button>
+        <button class="nav-btn" onclick="showPage('adventure', this)">Adventure</button>
+        <button class="nav-btn" onclick="showPage('mystery', this)">Mystery</button>
+        <button class="nav-btn" onclick="showPage('scifi', this)">Sci-Fi</button>
+        <!-- New Pages -->
+        <button class="nav-btn" onclick="showPage('fantasy', this)">Fantasy</button>
+        <button class="nav-btn" onclick="showPage('horror', this)">Horror</button>
+        <button class="nav-btn" onclick="showPage('romance', this)">Romance</button>
+    </nav>
+
+    <main>
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="story-container">
+                <h2>Welcome, Traveler</h2>
+                <div class="story-content">
+                    <p>You have stumbled upon a digital sanctuary of stories. Here, the ink never dries, and the horizons are boundless.</p>
+                    <p>Whether you seek the thrill of a dangerous trek through ancient ruins, the suspense of a midnight whodunit, or the cold, infinite beauty of deep space, you will find it here.</p>
+                    <p>Select a genre from the navigation bar above to begin reading and watch the stories come to life.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Adventure Page -->
+        <section id="adventure" class="page">
+            <div class="story-container">
+                <h2>The Jade Serpent's Eye</h2>
+                <div class="story-content">
+                    <p><span class="dropcap">T</span>he jungle of Xylos did not welcome intruders. It swallowed them. Elias wiped the sweat from his brow, his machete feeling ten pounds heavier than it had at dawn. According to the crumbled parchment in his pocket, the Temple of the Jade Serpent was just beyond the next ridge.</p>
+                    <p>Suddenly, the ground trembled. Not an earthquake—a rhythmic, heavy thudding. Elias froze. From the canopy above, a massive, scaly tail whipped down, shattering a mahogany tree into splinters. A low hiss echoed through the humid air.</p>
+                    <p>"Well," Elias muttered, tightening his grip on the hilt of his blade, a reckless grin spreading across his face. "I did ask for a challenge."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mystery Page -->
+        <section id="mystery" class="page">
+            <div class="story-container">
+                <h2>Whispers in the Rain</h2>
+                <div class="story-content">
+                    <p><span class="dropcap">T</span>he rain in New Hallow never seemed to stop; it just changed its tempo. Detective Vance struck a match, the brief flare illuminating the chalk outline on the cobblestone. The victim was an aristocrat, judging by the silk lapels, but his pockets were turned inside out. A classic mugging, the beat cops had said.</p>
+                    <p>Vance didn't buy it. Muggings were messy. This was surgical. He knelt, his keen eyes catching a glint of silver wedged between the paving stones. He fished it out with a pen—a custom-engraved cufflink bearing the insignia of the Blackwood family.</p>
+                    <p>The problem? The last Blackwood died fifty years ago. The shadows in the alley suddenly felt a lot closer, and Vance realized, with a cold sinking feeling, that he wasn't alone.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sci-Fi Page -->
+        <section id="scifi" class="page">
+            <div class="story-container">
+                <h2>Echoes of Orion</h2>
+                <div class="story-content">
+                    <p><span class="dropcap">K</span>ara adjusted the thruster output, her eyes glued to the proximity radar. Asteroid Field X-9 was a graveyard of ambition, littered with the hulls of ships whose pilots weren't quite fast enough. But Kara wasn't flying for glory; she was flying for survival.</p>
+                    <p>Her ship's AI, a sarcastic module named 'Fetch,' chimed in. <em>"Warning: Massive gravity well detected. Also, your heart rate is elevated. Would you like some soothing jazz?"</em></p>
+                    <p>"Not now, Fetch!" Kara yelled as she violently banked the ship left, narrowly dodging a jagged rock the size of a moonlet. Suddenly, the radar blipped. Not an asteroid. A distress beacon. It was faint, originating from the center of the gravity well. Someone was alive out there. Kara pushed the throttle forward. "Hold onto your circuits, Fetch. We're going in."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fantasy Page (NEW) -->
+        <section id="fantasy" class="page">
+            <div class="story-container">
+                <h2>The Last Ember</h2>
+                <div class="story-content">
+                    <p><span class="dropcap">E</span>lira blew the dust off the obsidian scale, her fingers tingling as a latent warmth seeped into her skin. The elders claimed the dragons had been extinct for a millennia, reduced to nothing more than myths and bone fragments in the royal museum.</p>
+                    <p>But this scale, unearthed from the frozen tundra of the Northern Wastes, was different. It didn't just hold heat; it hummed with a heartbeat. As Elira whispered an incantation her grandmother had taught her, the black surface began to glow from within, cracking to reveal veins of molten gold.</p>
+                    <p>A piercing shriek echoed from the sky outside her tower window. The sky, clear moments before, was now boiling with crimson clouds. The myth wasn't dead. It was just waking up.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Horror Page (NEW) -->
+        <section id="horror" class="page">
+            <div class="story-container">
+                <h2>The House on Blackwood Hill</h2>
+                <div class="story-content">
+                    <p><span class="dropcap">T</span>he real estate agent promised it was just "settling noises," but houses don't settle in the rhythm of a waltz. Arthur sat rigidly on the edge of his new bed, clutching a flashlight. It was 3:17 AM. The music box downstairs had just stopped playing.</p>
+                    <p>He strained his ears. Silence. Then, the unmistakable creak of the bottom stair. Someone was coming up. Arthur slowly raised his flashlight toward the bedroom door, his thumb hovering over the switch.</p>
+                    <p>The footsteps stopped just outside his room. The brass doorknob slowly began to turn. Arthur clicked the flashlight on, the beam cutting through the darkness to illuminate the doorway. The door swung open, but there was no one there. Then, a cold whisper brushed against the back of his neck: <em>"You're in my chair."</em></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Romance Page (NEW) -->
+        <section id="romance" class="page">
+            <div class="story-container">
+                <h2>Clockwork Hearts</h2>
+                <div class="story-content">
+                    <p><span class="dropcap">A</span>melia's gears were precise, her automatons flawless. Across the smog-choked street of Aethelgard, Julian's creations were wildly imaginative, full of soul but lacking her mathematical perfection. They were bitter rivals in the trade of clockwork wonders.</p>
+                    <p>At the Grand Exhibition, their booths were placed opposite each other. Amelia showcased a brass nightingale that sang aria notes; Julian presented a copper rose that bloomed with the sunrise. By an accidental brush of hands while setting up, the mainspring of her nightingale became tangled with the winding key of his rose.</p>
+                    <p>As they knelt to untangle their life's work, Amelia looked up, her eyes meeting Julian's. In that brief, silent moment, amidst the ticking of a thousand mechanical toys, she realized that his chaotic brilliance was the exact missing piece to her structured world.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        function showPage(pageId, btnElement) {
+            // First, remove the active class from all pages to hide them and reset animations
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+                
+                // Force a reflow/repaint to ensure the CSS animations restart
+                // when the active class is added back later
+                void page.offsetWidth; 
+            });
+
+            // Remove active class from all navigation buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Add the active class to the selected page to trigger display and animations
+            document.getElementById(pageId).classList.add('active');
+
+            // Highlight the button that was clicked
+            if(btnElement) {
+                btnElement.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
+
